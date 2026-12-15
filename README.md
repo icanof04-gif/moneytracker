@@ -38,11 +38,16 @@ Las variables `VITE_FIREBASE_*` forman parte del bundle público del frontend; n
 
 La integración de lectura y escritura se completará en los issues de persistencia. Aún no se ha verificado una conexión con un proyecto Firebase real.
 
+## Tipos de cambio
+
+La sección de divisas consulta `open.er-api.com` sin API key. La respuesta incluye la hora de actualización del proveedor. El servicio puede limitar o interrumpir peticiones y sus datos no son en tiempo real; la conversión debe tratarse como informativa. La aplicación muestra un error si el servicio no está disponible y no inventa resultados.
+
 ## Tecnologías
 
 - React para la interfaz.
 - Vite para el desarrollo y la compilación.
 - Bootstrap para estilos y utilidades responsive.
 - Firebase Authentication y Cloud Firestore para la persistencia prevista.
+- ExchangeRate-API Open Access para tipos de cambio.
 
 Las funcionalidades financieras y el despliegue se documentarán cuando se implementen y verifiquen en sus issues correspondientes.

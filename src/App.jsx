@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Income from './pages/Income.jsx'
 import Expense from './pages/Expense.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import ExchangeRates from './pages/ExchangeRates.jsx'
 import Statistics from './pages/Statistics.jsx'
 import Transactions from './pages/Transactions.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
@@ -19,15 +20,7 @@ function App() {
             <Route element={<Expense />} path="/expense" />
             <Route element={<Transactions />} path="/transactions" />
             <Route element={<Statistics />} path="/statistics" />
-            <Route
-              element={
-                <PlaceholderPage
-                  description="La consulta de tipos de cambio se implementará en su issue."
-                  title="Divisas"
-                />
-              }
-              path="/exchange"
-            />
+            <Route element={<ExchangeRates />} path="/exchange" />
             <Route
               element={
                 <PlaceholderPage
