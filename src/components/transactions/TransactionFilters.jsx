@@ -1,6 +1,4 @@
-import { TRANSACTION_CATEGORIES } from '../../utils/categories.js'
-
-const allCategories = [...new Set(Object.values(TRANSACTION_CATEGORIES).flat())]
+import { ALL_TRANSACTION_CATEGORIES } from '../../utils/categories.js'
 
 function TransactionFilters({
   search,
@@ -53,9 +51,9 @@ function TransactionFilters({
               value={category}
             >
               <option value="all">Todas</option>
-              {allCategories.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {ALL_TRANSACTION_CATEGORIES.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.name}
                 </option>
               ))}
             </select>

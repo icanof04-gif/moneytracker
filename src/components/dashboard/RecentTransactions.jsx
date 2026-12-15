@@ -1,5 +1,6 @@
 import { formatCurrency } from '../../utils/currency.js'
 import { formatDate } from '../../utils/date.js'
+import CategoryBadge from '../transactions/CategoryBadge.jsx'
 
 function RecentTransactions({ transactions }) {
   if (transactions.length === 0) {
@@ -22,9 +23,10 @@ function RecentTransactions({ transactions }) {
         >
           <div>
             <p className="fw-semibold mb-1">{transaction.title}</p>
-            <p className="small text-secondary mb-0">
-              {transaction.category} · {formatDate(transaction.date)}
+            <p className="small text-secondary mb-2">
+              {formatDate(transaction.date)}
             </p>
+            <CategoryBadge categoryId={transaction.category} />
           </div>
           <span
             className={

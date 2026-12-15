@@ -9,7 +9,7 @@ function createInitialValues(type, transaction) {
       transaction?.amountInCents === undefined
         ? ''
         : (transaction.amountInCents / 100).toFixed(2),
-    category: transaction?.category ?? TRANSACTION_CATEGORIES[type][0],
+    category: transaction?.category ?? TRANSACTION_CATEGORIES[type][0].id,
     date: transaction?.date ?? getCurrentLocalDate(),
     description: transaction?.description ?? '',
   }
@@ -59,7 +59,7 @@ function TransactionForm({
       setErrorMessage('El importe debe ser un número mayor que cero.')
       return
     }
-    if (!categories.includes(values.category)) {
+    if (!categories.some((category) => category.id === values.category)) {
       setErrorMessage('Selecciona una categoría válida.')
       return
     }
@@ -152,8 +152,8 @@ function TransactionForm({
               value={values.category}
             >
               {categories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
+                <option key={category.id} value={category.id}>
+                  {category.name}
                 </option>
               ))}
             </select>

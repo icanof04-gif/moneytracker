@@ -1,5 +1,6 @@
 import { formatCurrency } from '../../utils/currency.js'
 import { formatDate } from '../../utils/date.js'
+import CategoryBadge from './CategoryBadge.jsx'
 
 function TransactionList({
   transactions,
@@ -61,7 +62,9 @@ function TransactionList({
                       {isIncome ? 'Ingreso' : 'Gasto'}
                     </span>
                   </td>
-                  <td>{transaction.category}</td>
+                  <td>
+                    <CategoryBadge categoryId={transaction.category} />
+                  </td>
                   <td>{formatDate(transaction.date)}</td>
                   <td className={`text-end fw-semibold ${isIncome ? 'text-success' : 'text-danger'}`}>
                     {isIncome ? '+' : '-'}
