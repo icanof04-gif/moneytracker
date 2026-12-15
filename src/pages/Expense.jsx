@@ -2,7 +2,7 @@ import TransactionForm from '../components/transactions/TransactionForm.jsx'
 import useTransactions from '../hooks/useTransactions.js'
 
 function Expense() {
-  const { addTransaction } = useTransactions()
+  const { addTransaction, isLoading, userId } = useTransactions()
 
   return (
     <main className="container py-4 py-lg-5">
@@ -17,7 +17,11 @@ function Expense() {
       </header>
       <div className="row">
         <div className="col-12 col-lg-8 col-xl-7">
-          <TransactionForm onSubmit={addTransaction} type="expense" />
+          <TransactionForm
+            isDisabled={isLoading || !userId}
+            onSubmit={addTransaction}
+            type="expense"
+          />
         </div>
       </div>
     </main>

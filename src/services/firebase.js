@@ -10,6 +10,7 @@ const firebaseConfig = {
 }
 
 const firebaseAppName = 'moneytracker'
+let anonymousSignInPromise
 
 function getMissingConfiguration() {
   return Object.entries(firebaseConfig)
@@ -17,16 +18,23 @@ function getMissingConfiguration() {
     .map(([key]) => key)
 }
 
+export function getFirebaseConfigurationError() {
+  const missingConfiguration = getMissingConfiguration()
+  if (missingConfiguration.length === 0) {
+    return ''
+  }
+
+  return `Faltan variables de Firebase: ${missingConfiguration.join(', ')}. Configura el archivo .env local.`
+}
+
 export function isFirebaseConfigured() {
-  return getMissingConfiguration().length === 0
+  return getFirebaseConfigurationError() === ''
 }
 
 export function getFirebaseServices() {
-  const missingConfiguration = getMissingConfiguration()
-  if (missingConfiguration.length > 0) {
-    throw new Error(
-      `Faltan variables de Firebase: ${missingConfiguration.join(', ')}. Configura el archivo .env local.`,
-    )
+  const configurationError = getFirebaseConfigurationError()
+  if (configurationError) {
+    throw new Error(configurationError)
   }
 
   const app = getApps().some((existingApp) => existingApp.name === firebaseAppName)
@@ -41,11 +49,19 @@ export function getFirebaseServices() {
 
 export async function ensureAnonymousUser() {
   const { auth } = getFirebaseServices()
+  await auth.authStateReady()
 
   if (auth.currentUser) {
     return auth.currentUser
   }
 
-  const credentials = await signInAnonymously(auth)
-  return credentials.user
+  if (!anonymousSignInPromise) {
+    anonymousSignInPromise = signInAnonymously(auth)
+      .then((credentials) => credentials.user)
+      .finally(() => {
+        anonymousSignInPromise = undefined
+      })
+  }
+
+  return anonymousSignInPromise
 }

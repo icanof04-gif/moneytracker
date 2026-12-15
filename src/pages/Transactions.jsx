@@ -5,7 +5,13 @@ import TransactionList from '../components/transactions/TransactionList.jsx'
 import useTransactions from '../hooks/useTransactions.js'
 
 function Transactions() {
-  const { transactions, updateTransaction, deleteTransaction } = useTransactions()
+  const {
+    transactions,
+    userId,
+    isLoading,
+    updateTransaction,
+    deleteTransaction,
+  } = useTransactions()
   const [search, setSearch] = useState('')
   const [type, setType] = useState('all')
   const [category, setCategory] = useState('all')
@@ -76,6 +82,7 @@ function Transactions() {
           </h2>
           <TransactionForm
             initialTransaction={editingTransaction}
+            isDisabled={isLoading || !userId}
             key={editingTransaction.id}
             onCancel={() => setEditingTransaction(null)}
             onSubmit={handleEdit}
@@ -90,6 +97,7 @@ function Transactions() {
       )}
       <TransactionList
         hasAnyTransactions={transactions.length > 0}
+        isDisabled={isLoading || !userId}
         onDelete={handleDelete}
         onEdit={setEditingTransaction}
         transactions={filteredTransactions}

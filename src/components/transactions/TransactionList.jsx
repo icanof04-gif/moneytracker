@@ -7,6 +7,7 @@ function TransactionList({
   hasAnyTransactions,
   onEdit,
   onDelete,
+  isDisabled = false,
 }) {
   if (transactions.length === 0) {
     return (
@@ -75,6 +76,7 @@ function TransactionList({
                       <button
                         aria-label={`Editar ${transaction.title}`}
                         className="btn btn-sm btn-outline-secondary"
+                        disabled={isDisabled}
                         onClick={() => onEdit(transaction)}
                         type="button"
                       >
@@ -83,6 +85,7 @@ function TransactionList({
                       <button
                         aria-label={`Eliminar ${transaction.title}`}
                         className="btn btn-sm btn-outline-danger"
+                        disabled={isDisabled}
                         onClick={() => onDelete(transaction)}
                         type="button"
                       >

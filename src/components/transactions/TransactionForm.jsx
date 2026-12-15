@@ -20,6 +20,7 @@ function TransactionForm({
   onSubmit,
   initialTransaction,
   onCancel,
+  isDisabled = false,
 }) {
   const isIncome = type === 'income'
   const categories = TRANSACTION_CATEGORIES[type]
@@ -203,7 +204,7 @@ function TransactionForm({
 
         <button
           className={`btn ${isIncome ? 'btn-success' : 'btn-danger'} w-100`}
-          disabled={isSubmitting}
+          disabled={isSubmitting || isDisabled}
           type="submit"
         >
           {isSubmitting
