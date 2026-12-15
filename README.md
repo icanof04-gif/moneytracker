@@ -43,6 +43,16 @@ La integración de lectura y escritura está implementada, pero aún no se ha ve
 
 La sección de divisas consulta `open.er-api.com` sin API key. La respuesta incluye la hora de actualización del proveedor. El servicio puede limitar o interrumpir peticiones y sus datos no son en tiempo real; la conversión debe tratarse como informativa. La aplicación muestra un error si el servicio no está disponible y no inventa resultados.
 
+## Despliegue en GitHub Pages
+
+La aplicación está preparada para `https://icanof04-gif.github.io/moneytracker/`. El workflow de GitHub Actions prueba, valida y publica `dist` cuando se actualiza `main`. Para que el despliegue funcione:
+
+1. Configura GitHub Pages para publicar mediante GitHub Actions.
+2. Añade los secretos `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` y `VITE_FIREBASE_APP_ID` al repositorio.
+3. Activa Authentication anónima en Firebase y publica `firestore.rules`.
+
+El despliegue remoto no se ha ejecutado ni verificado desde este entorno.
+
 ## Tecnologías
 
 - React para la interfaz.
@@ -51,4 +61,4 @@ La sección de divisas consulta `open.er-api.com` sin API key. La respuesta incl
 - Firebase Authentication y Cloud Firestore para la persistencia prevista.
 - ExchangeRate-API Open Access para tipos de cambio.
 
-El despliegue y su estado de verificación se documentarán en su issue correspondiente.
+El estado de cada integración externa se mantendrá actualizado aquí cuando se verifique.

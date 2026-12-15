@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirigiendo — MoneyTracker</title>
+  </head>
+  <body>
+    <script>
+      const basePath = '/moneytracker/'
+      const pathname = window.location.pathname
+      const route = pathname.startsWith(basePath)
+        ? pathname.slice(basePath.length)
+        : ''
+      const query = new URLSearchParams()
+      query.set('p', route)
+      query.set('q', window.location.search.slice(1))
+      query.set('h', window.location.hash.slice(1))
+      window.location.replace(`${basePath}?${query.toString()}`)
+    </script>
+  </body>
+</html>

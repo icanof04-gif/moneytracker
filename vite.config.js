@@ -4,6 +4,7 @@ import { defineConfig } from 'vitest/config'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  base: '/moneytracker/',
   test: {
     environment: 'jsdom',
     restoreMocks: true,

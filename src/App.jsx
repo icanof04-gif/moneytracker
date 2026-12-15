@@ -14,7 +14,7 @@ const Statistics = lazy(() => import('./pages/Statistics.jsx'))
 function App() {
   return (
     <TransactionsProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<MainLayout />}>
             <Route element={<Dashboard />} path="/" />
