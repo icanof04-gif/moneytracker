@@ -1,3 +1,6 @@
+import { formatCurrency } from '../../utils/currency.js'
+import { formatDate } from '../../utils/date.js'
+
 function RecentTransactions({ transactions }) {
   if (transactions.length === 0) {
     return (
@@ -20,7 +23,7 @@ function RecentTransactions({ transactions }) {
           <div>
             <p className="fw-semibold mb-1">{transaction.title}</p>
             <p className="small text-secondary mb-0">
-              {transaction.category} · {transaction.date}
+              {transaction.category} · {formatDate(transaction.date)}
             </p>
           </div>
           <span
@@ -31,7 +34,7 @@ function RecentTransactions({ transactions }) {
             }
           >
             {transaction.type === 'income' ? '+' : '-'}
-            {transaction.formattedAmount}
+              {formatCurrency(transaction.amountInCents)}
           </span>
         </li>
       ))}

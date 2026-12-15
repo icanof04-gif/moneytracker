@@ -2,10 +2,14 @@ import RecentTransactions from '../components/dashboard/RecentTransactions.jsx'
 import SummaryCard from '../components/dashboard/SummaryCard.jsx'
 import { formatCurrency } from '../utils/currency.js'
 import { calculateFinancialSummary } from '../utils/financialCalculations.js'
+import useTransactions from '../hooks/useTransactions.js'
 
 function Dashboard() {
-  const transactions = []
+  const { transactions } = useTransactions()
   const summary = calculateFinancialSummary(transactions)
+  const recentTransactions = [...transactions]
+    .sort((first, second) => second.date.localeCompare(first.date))
+    .slice(0, 5)
 
   return (
     <main className="container py-4 py-lg-5">
@@ -76,7 +80,7 @@ function Dashboard() {
           <article className="card h-100 border-0 shadow-sm">
             <div className="card-body p-4">
               <h2 className="h5 fw-semibold mb-4">Movimientos recientes</h2>
-              <RecentTransactions transactions={transactions} />
+              <RecentTransactions transactions={recentTransactions} />
             </div>
           </article>
         </div>
