@@ -4,7 +4,7 @@ Aplicación web de gestión de finanzas personales desarrollada con React, Vite 
 
 ## Estado actual
 
-El repositorio contiene la estructura inicial del frontend. Las funcionalidades se implementarán siguiendo los issues existentes, una a una. Todavía no hay persistencia, autenticación ni datos financieros.
+La aplicación incluye dashboard, formularios de ingresos y gastos, historial con filtros, edición/eliminación, categorías, estadísticas y conversión de divisas. Los movimientos usan Firestore cuando Firebase está configurado. Sin variables `.env`, la aplicación muestra el error y bloquea las operaciones; no usa datos de demostración ni `localStorage` como sustituto.
 
 ## Requisitos
 
@@ -23,6 +23,7 @@ Vite mostrará la dirección local para abrir en el navegador.
 ## Comprobaciones
 
 ```bash
+npm test
 npm run lint
 npm run build
 ```
@@ -36,7 +37,7 @@ npm run build
 
 Las variables `VITE_FIREBASE_*` forman parte del bundle público del frontend; no son contraseñas. La seguridad depende de Authentication y de las reglas de Firestore. No habilites reglas públicas.
 
-La integración de lectura y escritura se completará en los issues de persistencia. Aún no se ha verificado una conexión con un proyecto Firebase real.
+La integración de lectura y escritura está implementada, pero aún no se ha verificado con un proyecto Firebase real. Para validarla hacen falta las variables del proyecto y desplegar las reglas.
 
 ## Tipos de cambio
 
@@ -50,4 +51,4 @@ La sección de divisas consulta `open.er-api.com` sin API key. La respuesta incl
 - Firebase Authentication y Cloud Firestore para la persistencia prevista.
 - ExchangeRate-API Open Access para tipos de cambio.
 
-Las funcionalidades financieras y el despliegue se documentarán cuando se implementen y verifiquen en sus issues correspondientes.
+El despliegue y su estado de verificación se documentarán en su issue correspondiente.

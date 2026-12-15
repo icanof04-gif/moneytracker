@@ -9,7 +9,7 @@ import {
   updateDoc,
   where,
 } from 'firebase/firestore'
-import { getFirebaseServices } from './firebase.js'
+import { getDatabase } from './firestoreDatabase.js'
 
 const transactionsCollection = 'transactions'
 
@@ -32,7 +32,7 @@ function getTransactionFields(transaction) {
 
 export function subscribeToTransactions(userId, onTransactions, onError) {
   requireUserId(userId)
-  const { db } = getFirebaseServices()
+  const db = getDatabase()
   const userTransactions = query(
     collection(db, transactionsCollection),
     where('userId', '==', userId),
@@ -57,7 +57,7 @@ export function subscribeToTransactions(userId, onTransactions, onError) {
 
 export async function createTransaction(userId, transaction) {
   requireUserId(userId)
-  const { db } = getFirebaseServices()
+  const db = getDatabase()
   await addDoc(collection(db, transactionsCollection), {
     ...getTransactionFields(transaction),
     userId,
@@ -68,7 +68,7 @@ export async function createTransaction(userId, transaction) {
 
 export async function updateTransaction(userId, transactionId, changes) {
   requireUserId(userId)
-  const { db } = getFirebaseServices()
+  const db = getDatabase()
   await updateDoc(doc(db, transactionsCollection, transactionId), {
     ...getTransactionFields(changes),
     updatedAt: serverTimestamp(),
@@ -77,6 +77,6 @@ export async function updateTransaction(userId, transactionId, changes) {
 
 export async function deleteTransaction(userId, transactionId) {
   requireUserId(userId)
-  const { db } = getFirebaseServices()
+  const db = getDatabase()
   await deleteDoc(doc(db, transactionsCollection, transactionId))
 }

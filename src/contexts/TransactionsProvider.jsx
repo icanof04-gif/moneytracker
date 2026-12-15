@@ -1,15 +1,8 @@
 import { useEffect, useState } from 'react'
 import {
-  ensureAnonymousUser,
   getFirebaseConfigurationError,
   isFirebaseConfigured,
-} from '../services/firebase.js'
-import {
-  createTransaction as saveTransaction,
-  deleteTransaction as removeTransaction,
-  subscribeToTransactions,
-  updateTransaction as saveTransactionChanges,
-} from '../services/transactionService.js'
+} from '../config/firebaseConfig.js'
 import { TransactionsContext } from './TransactionsContext.js'
 
 function getErrorMessage(error) {
@@ -37,6 +30,11 @@ function TransactionsProvider({ children }) {
       }
 
       try {
+        const [{ ensureAnonymousUser }, { subscribeToTransactions }] =
+          await Promise.all([
+            import('../services/authService.js'),
+            import('../services/transactionService.js'),
+          ])
         const user = await ensureAnonymousUser()
         if (!isActive) {
           return
@@ -85,19 +83,21 @@ function TransactionsProvider({ children }) {
   }
 
   async function addTransaction(transaction) {
-    await saveTransaction(requireAuthenticatedUser(), transaction)
+    const userIdForWrite = requireAuthenticatedUser()
+    const { createTransaction } = await import('../services/transactionService.js')
+    await createTransaction(userIdForWrite, transaction)
   }
 
   async function updateTransaction(transactionId, changes) {
-    await saveTransactionChanges(
-      requireAuthenticatedUser(),
-      transactionId,
-      changes,
-    )
+    const userIdForWrite = requireAuthenticatedUser()
+    const { updateTransaction } = await import('../services/transactionService.js')
+    await updateTransaction(userIdForWrite, transactionId, changes)
   }
 
   async function deleteTransaction(transactionId) {
-    await removeTransaction(requireAuthenticatedUser(), transactionId)
+    const userIdForWrite = requireAuthenticatedUser()
+    const { deleteTransaction } = await import('../services/transactionService.js')
+    await deleteTransaction(userIdForWrite, transactionId)
   }
 
   return (
