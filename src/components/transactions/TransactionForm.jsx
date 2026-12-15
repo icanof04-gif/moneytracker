@@ -2,20 +2,31 @@ import { useRef, useState } from 'react'
 import { TRANSACTION_CATEGORIES } from '../../utils/categories.js'
 import { getCurrentLocalDate } from '../../utils/date.js'
 
-function createInitialValues(type) {
+function createInitialValues(type, transaction) {
   return {
-    title: '',
-    amount: '',
-    category: TRANSACTION_CATEGORIES[type][0],
-    date: getCurrentLocalDate(),
-    description: '',
+    title: transaction?.title ?? '',
+    amount:
+      transaction?.amountInCents === undefined
+        ? ''
+        : (transaction.amountInCents / 100).toFixed(2),
+    category: transaction?.category ?? TRANSACTION_CATEGORIES[type][0],
+    date: transaction?.date ?? getCurrentLocalDate(),
+    description: transaction?.description ?? '',
   }
 }
 
-function TransactionForm({ type, onSubmit }) {
+function TransactionForm({
+  type,
+  onSubmit,
+  initialTransaction,
+  onCancel,
+}) {
   const isIncome = type === 'income'
   const categories = TRANSACTION_CATEGORIES[type]
-  const [values, setValues] = useState(() => createInitialValues(type))
+  const isEditing = Boolean(initialTransaction)
+  const [values, setValues] = useState(() =>
+    createInitialValues(type, initialTransaction),
+  )
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
@@ -73,7 +84,11 @@ function TransactionForm({ type, onSubmit }) {
       })
       setValues(createInitialValues(type))
       setSuccessMessage(
-        isIncome ? 'El ingreso se ha registrado.' : 'El gasto se ha registrado.',
+        isEditing
+          ? 'El movimiento se ha actualizado.'
+          : isIncome
+            ? 'El ingreso se ha registrado.'
+            : 'El gasto se ha registrado.',
       )
     } catch (error) {
       setErrorMessage(
@@ -191,8 +206,22 @@ function TransactionForm({ type, onSubmit }) {
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting ? 'Guardando…' : `Registrar ${isIncome ? 'ingreso' : 'gasto'}`}
+          {isSubmitting
+            ? 'Guardando…'
+            : isEditing
+              ? 'Guardar cambios'
+              : `Registrar ${isIncome ? 'ingreso' : 'gasto'}`}
         </button>
+        {onCancel && (
+          <button
+            className="btn btn-link text-secondary w-100 mt-2"
+            disabled={isSubmitting}
+            onClick={onCancel}
+            type="button"
+          >
+            Cancelar edición
+          </button>
+        )}
       </div>
     </form>
   )

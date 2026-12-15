@@ -1,7 +1,12 @@
 import { formatCurrency } from '../../utils/currency.js'
 import { formatDate } from '../../utils/date.js'
 
-function TransactionList({ transactions, hasAnyTransactions }) {
+function TransactionList({
+  transactions,
+  hasAnyTransactions,
+  onEdit,
+  onDelete,
+}) {
   if (transactions.length === 0) {
     return (
       <div className="card border-0 shadow-sm">
@@ -32,6 +37,9 @@ function TransactionList({ transactions, hasAnyTransactions }) {
               <th className="text-end" scope="col">
                 Importe
               </th>
+              <th scope="col">
+                <span className="visually-hidden">Acciones</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -58,6 +66,26 @@ function TransactionList({ transactions, hasAnyTransactions }) {
                   <td className={`text-end fw-semibold ${isIncome ? 'text-success' : 'text-danger'}`}>
                     {isIncome ? '+' : '-'}
                     {formatCurrency(transaction.amountInCents)}
+                  </td>
+                  <td>
+                    <div className="d-flex gap-2 justify-content-end">
+                      <button
+                        aria-label={`Editar ${transaction.title}`}
+                        className="btn btn-sm btn-outline-secondary"
+                        onClick={() => onEdit(transaction)}
+                        type="button"
+                      >
+                        Editar
+                      </button>
+                      <button
+                        aria-label={`Eliminar ${transaction.title}`}
+                        className="btn btn-sm btn-outline-danger"
+                        onClick={() => onDelete(transaction)}
+                        type="button"
+                      >
+                        Eliminar
+                      </button>
+                    </div>
                   </td>
                 </tr>
               )

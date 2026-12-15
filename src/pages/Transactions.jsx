@@ -1,13 +1,16 @@
 import { useState } from 'react'
+import TransactionForm from '../components/transactions/TransactionForm.jsx'
 import TransactionFilters from '../components/transactions/TransactionFilters.jsx'
 import TransactionList from '../components/transactions/TransactionList.jsx'
 import useTransactions from '../hooks/useTransactions.js'
 
 function Transactions() {
-  const { transactions } = useTransactions()
+  const { transactions, updateTransaction, deleteTransaction } = useTransactions()
   const [search, setSearch] = useState('')
   const [type, setType] = useState('all')
   const [category, setCategory] = useState('all')
+  const [editingTransaction, setEditingTransaction] = useState(null)
+  const [actionError, setActionError] = useState('')
   const normalizedSearch = search.trim().toLocaleLowerCase('es')
 
   const filteredTransactions = transactions
@@ -20,6 +23,31 @@ function Transactions() {
       (first, second) =>
         second.date.localeCompare(first.date) || second.createdAt - first.createdAt,
     )
+
+  async function handleEdit(updatedValues) {
+    await updateTransaction(editingTransaction.id, updatedValues)
+    setEditingTransaction(null)
+  }
+
+  async function handleDelete(transaction) {
+    const confirmed = window.confirm(
+      `¿Quieres eliminar el movimiento "${transaction.title}"?`,
+    )
+    if (!confirmed) {
+      return
+    }
+
+    setActionError('')
+    try {
+      await deleteTransaction(transaction.id)
+    } catch (error) {
+      setActionError(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo eliminar el movimiento. Inténtalo de nuevo.',
+      )
+    }
+  }
 
   return (
     <main className="container py-4 py-lg-5">
@@ -41,8 +69,29 @@ function Transactions() {
         search={search}
         type={type}
       />
+      {editingTransaction && (
+        <section className="mb-4" aria-labelledby="edit-transaction-title">
+          <h2 className="h5 fw-semibold mb-3" id="edit-transaction-title">
+            Editar movimiento
+          </h2>
+          <TransactionForm
+            initialTransaction={editingTransaction}
+            key={editingTransaction.id}
+            onCancel={() => setEditingTransaction(null)}
+            onSubmit={handleEdit}
+            type={editingTransaction.type}
+          />
+        </section>
+      )}
+      {actionError && (
+        <div className="alert alert-danger" role="alert">
+          {actionError}
+        </div>
+      )}
       <TransactionList
         hasAnyTransactions={transactions.length > 0}
+        onDelete={handleDelete}
+        onEdit={setEditingTransaction}
         transactions={filteredTransactions}
       />
     </main>

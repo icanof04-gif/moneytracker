@@ -15,8 +15,26 @@ function TransactionsProvider({ children }) {
     ])
   }
 
+  async function updateTransaction(transactionId, changes) {
+    setTransactions((currentTransactions) =>
+      currentTransactions.map((transaction) =>
+        transaction.id === transactionId
+          ? { ...transaction, ...changes, updatedAt: Date.now() }
+          : transaction,
+      ),
+    )
+  }
+
+  async function deleteTransaction(transactionId) {
+    setTransactions((currentTransactions) =>
+      currentTransactions.filter((transaction) => transaction.id !== transactionId),
+    )
+  }
+
   return (
-    <TransactionsContext.Provider value={{ transactions, addTransaction }}>
+    <TransactionsContext.Provider
+      value={{ transactions, addTransaction, updateTransaction, deleteTransaction }}
+    >
       {children}
     </TransactionsContext.Provider>
   )
