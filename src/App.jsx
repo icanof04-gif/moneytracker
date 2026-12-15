@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Income from './pages/Income.jsx'
+import Expense from './pages/Expense.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
 import MainLayout from './components/layout/MainLayout.jsx'
@@ -13,15 +14,7 @@ function App() {
           <Route element={<MainLayout />}>
             <Route element={<Dashboard />} path="/" />
             <Route element={<Income />} path="/income" />
-            <Route
-              element={
-                <PlaceholderPage
-                  description="El formulario para registrar gastos se implementará en su issue."
-                  title="Gastos"
-                />
-              }
-              path="/expense"
-            />
+            <Route element={<Expense />} path="/expense" />
             <Route
               element={
                 <PlaceholderPage
