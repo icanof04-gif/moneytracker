@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Income from './pages/Income.jsx'
 import Expense from './pages/Expense.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Transactions from './pages/Transactions.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
 import MainLayout from './components/layout/MainLayout.jsx'
 import TransactionsProvider from './contexts/TransactionsProvider.jsx'
@@ -15,15 +16,7 @@ function App() {
             <Route element={<Dashboard />} path="/" />
             <Route element={<Income />} path="/income" />
             <Route element={<Expense />} path="/expense" />
-            <Route
-              element={
-                <PlaceholderPage
-                  description="El historial de movimientos se implementará en su issue."
-                  title="Movimientos"
-                />
-              }
-              path="/transactions"
-            />
+            <Route element={<Transactions />} path="/transactions" />
             <Route
               element={
                 <PlaceholderPage
