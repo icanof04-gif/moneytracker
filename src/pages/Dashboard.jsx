@@ -1,12 +1,21 @@
 import RecentTransactions from '../components/dashboard/RecentTransactions.jsx'
 import SummaryCard from '../components/dashboard/SummaryCard.jsx'
+import IncomeExpenseChart from '../components/charts/IncomeExpenseChart.jsx'
 import { formatCurrency } from '../utils/currency.js'
 import { calculateFinancialSummary } from '../utils/financialCalculations.js'
+import {
+  calculateMonthlyBreakdown,
+  filterTransactionsByMonths,
+  getLastMonths,
+} from '../utils/statistics.js'
 import useTransactions from '../hooks/useTransactions.js'
 
 function Dashboard() {
   const { transactions } = useTransactions()
   const summary = calculateFinancialSummary(transactions)
+  const months = getLastMonths(6)
+  const periodTransactions = filterTransactionsByMonths(transactions, months)
+  const monthlyData = calculateMonthlyBreakdown(periodTransactions, months)
   const recentTransactions = [...transactions]
     .sort((first, second) => second.date.localeCompare(first.date))
     .slice(0, 5)
@@ -61,20 +70,7 @@ function Dashboard() {
 
       <section className="row g-4">
         <div className="col-12 col-lg-7">
-          <article className="card h-100 border-0 shadow-sm">
-            <div className="card-body p-4">
-              <h2 className="h5 fw-semibold mb-4">Ingresos y gastos</h2>
-              <div
-                className="text-center rounded-3 bg-body-tertiary px-3 py-5"
-                role="status"
-              >
-                <p className="text-secondary mb-0">
-                  El resumen visual estará disponible cuando haya movimientos
-                  registrados.
-                </p>
-              </div>
-            </div>
-          </article>
+          <IncomeExpenseChart data={monthlyData} />
         </div>
         <div className="col-12 col-lg-5">
           <article className="card h-100 border-0 shadow-sm">

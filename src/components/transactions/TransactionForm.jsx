@@ -64,7 +64,10 @@ function TransactionForm({
       setErrorMessage('Selecciona una categoría válida.')
       return
     }
-    if (!values.date || Number.isNaN(parsedDate.getTime())) {
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(values.date)
+      || Number.isNaN(parsedDate.getTime())
+    ) {
       setErrorMessage('Selecciona una fecha válida.')
       return
     }

@@ -8,7 +8,6 @@ const navigationItems = [
   { label: 'Movimientos', to: '/transactions' },
   { label: 'Estadísticas', to: '/statistics' },
   { label: 'Divisas', to: '/exchange' },
-  { label: 'Presupuestos', to: '/budgets' },
 ]
 
 function Navigation() {

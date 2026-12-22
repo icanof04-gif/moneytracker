@@ -39,15 +39,6 @@ function App() {
             <Route
               element={
                 <PlaceholderPage
-                  description="La planificación de presupuestos no forma parte de los issues actuales."
-                  title="Presupuestos"
-                />
-              }
-              path="/budgets"
-            />
-            <Route
-              element={
-                <PlaceholderPage
                   description="La dirección solicitada no existe."
                   title="Página no encontrada"
                 />
