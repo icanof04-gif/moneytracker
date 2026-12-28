@@ -17,7 +17,10 @@ function Dashboard() {
   const periodTransactions = filterTransactionsByMonths(transactions, months)
   const monthlyData = calculateMonthlyBreakdown(periodTransactions, months)
   const recentTransactions = [...transactions]
-    .sort((first, second) => second.date.localeCompare(first.date))
+    .sort(
+      (first, second) =>
+        second.date.localeCompare(first.date) || second.createdAt - first.createdAt,
+    )
     .slice(0, 5)
 
   return (
