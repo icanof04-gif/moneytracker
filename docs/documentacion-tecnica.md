@@ -191,7 +191,7 @@ El repositorio oficial es <https://github.com/icanof04-gif/moneytracker>. Los is
 13. Pruebas y corrección de errores.
 14. Despliegue en GitHub Pages.
 
-Se trabajó en la rama local `dev` con commits separados y mensajes Conventional Commits referenciando cada issue. Al actualizar este documento, hay 14 commits locales por delante de `origin/dev`, además de correcciones pendientes de commitear. **No se han enviado al remoto, no hay PR creado ni se han cerrado issues.** No se pudo confirmar públicamente el estado remoto actual de los issues desde este entorno.
+Se trabajó en la rama `dev` con commits separados y mensajes Conventional Commits referenciando cada issue. Al actualizar este documento, la rama `dev` está publicada en `origin` con 17 commits por delante de `main` y existe el Pull Request #15 en estado borrador hacia `main`. Los issues #1-#14 siguen abiertos y sin etiquetas; se cerrarán al fusionar el PR y completar las verificaciones pendientes de Firebase y despliegue.
 
 ## 10. Despliegue
 
