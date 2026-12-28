@@ -41,6 +41,20 @@ describe('TransactionForm', () => {
     expect(onSubmit).not.toHaveBeenCalled()
   })
 
+  it('rejects amounts with more than two decimal places', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    render(<TransactionForm onSubmit={onSubmit} type="expense" />)
+
+    await user.type(screen.getByLabelText('Concepto'), 'Compra')
+    await user.type(screen.getByLabelText('Importe (€)'), '1.001')
+    await user.click(screen.getByRole('button', { name: 'Registrar gasto' }))
+
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('como máximo dos decimales')
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
   it('ignores a second submit while the first request is pending', async () => {
     const user = userEvent.setup()
     let resolveSubmit

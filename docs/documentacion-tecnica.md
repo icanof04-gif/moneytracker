@@ -2,7 +2,7 @@
 
 ## Documentación técnica
 
-**Estado del documento:** borrador actualizado al 22 de diciembre de 2026.  
+**Estado del documento:** borrador actualizado al 28 de diciembre de 2026.  
 **Autor:** Izan (según la autoría de los commits locales; confirmar los datos académicos).  
 **Curso:** pendiente de confirmar.  
 **Repositorio:** <https://github.com/icanof04-gif/moneytracker>  
@@ -229,14 +229,14 @@ URL prevista: <https://icanof04-gif.github.io/moneytracker/>.
 Comandos ejecutados localmente:
 
 ```text
-npm test       -> 16 pruebas aprobadas en 7 archivos
+npm test       -> 19 pruebas aprobadas en 8 archivos
 npm run lint   -> correcto
 npm run build  -> correcto, con advertencia de tamaño en algunos chunks
 ```
 
 También se comprobó el preview local: `/moneytracker/` y `/moneytracker/transactions` respondieron HTTP 200. La consulta pública EUR→USD devolvió una tasa numérica y fecha de actualización.
 
-Las pruebas automatizadas cubren cálculos, estadísticas por periodo/categoría, validaciones de formulario, doble envío, estados vacíos, navegación responsive y respuesta/errores del servicio de divisas.
+Las pruebas automatizadas cubren cálculos, estadísticas por periodo/categoría, validaciones de formulario (incluidos importes con más de dos decimales y fechas imposibles), doble envío, estados vacíos, navegación responsive y respuesta/errores del servicio de divisas.
 
 **Pendiente:** pruebas de CRUD contra Firestore real o emulador, reglas de seguridad desplegadas, comprobación visual en móvil/tablet, workflow remoto y despliegue público. No se presentan esas pruebas como realizadas.
 

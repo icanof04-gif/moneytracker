@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { TRANSACTION_CATEGORIES } from '../../utils/categories.js'
-import { getCurrentLocalDate } from '../../utils/date.js'
+import { getCurrentLocalDate, isValidDateString } from '../../utils/date.js'
 
 function createInitialValues(type, transaction) {
   return {
@@ -50,7 +50,6 @@ function TransactionForm({
     const title = values.title.trim()
     const parsedAmount = Number(values.amount)
     const amountInCents = Math.round(parsedAmount * 100)
-    const parsedDate = new Date(`${values.date}T00:00:00`)
 
     if (!title) {
       setErrorMessage('Introduce un concepto.')
@@ -60,14 +59,15 @@ function TransactionForm({
       setErrorMessage('El importe debe ser un número mayor que cero.')
       return
     }
+    if (!/^\d+(?:\.\d{1,2})?$/.test(values.amount)) {
+      setErrorMessage('El importe puede tener como máximo dos decimales.')
+      return
+    }
     if (!categories.some((category) => category.id === values.category)) {
       setErrorMessage('Selecciona una categoría válida.')
       return
     }
-    if (
-      !/^\d{4}-\d{2}-\d{2}$/.test(values.date)
-      || Number.isNaN(parsedDate.getTime())
-    ) {
+    if (!isValidDateString(values.date)) {
       setErrorMessage('Selecciona una fecha válida.')
       return
     }
